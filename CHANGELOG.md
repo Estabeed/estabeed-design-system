@@ -1,0 +1,25 @@
+# Changelog
+
+Dates, not version numbers: the system changes when the Brand Master changes, and each change is dated.
+
+## 3 December 2026
+
+- Added `tokens/estabeed-tokens.json`, generated from the CSS by `scripts/build-tokens-json.mjs`.
+- Added `scripts/check-contrast.mjs`, which prints WCAG contrast ratios for the text and surface pairs.
+- Added the live demo in `demo/`, rendered from the token JSON, with a light and dark switch.
+- Added `docs/artifact-patterns.md`: headline tiles, collapsible cards, bulleted notes, measures, and phone rules for internal tools.
+- Corrected one figure: `grey-500` on white is 3.83:1, not 3.96:1. The rule it supports (use it only at 18px and up) is unchanged.
+
+## 2 December 2026
+
+Changes from a cold-build test, where one page was made from the brand book and tokens alone:
+
+- Added a single `text-body` token for reading text in both themes.
+- Dark now follows the reader's system setting, with `data-theme` as an override.
+- Added a neutral status rule for public pages: only green carries meaning; every other status is a grey dot or an outline, with the word in the primary text colour.
+- Applied the Oxford comma to the examples, and clarified the `overline` weight and capitals.
+- Added the Google Fonts link and the Lucide script path to the brand book.
+
+## 27 November 2026
+
+- First release: the grey scale, seven accents, semantic roles for light and dark, spacing, radius, stroke, shadow, grid and type tokens, the brand book, and the logo tiles.
