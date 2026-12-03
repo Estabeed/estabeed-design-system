@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estabeed design system: live demo</title>
+<meta name="description" content="A live demo of the Estabeed design tokens: colour, type, spacing, contrast and the tool patterns, rendered from the token JSON.">
+<link rel="stylesheet" href="../tokens/estabeed-tokens.css">
+<script>
+  /* Follow the system setting unless the reader has chosen a theme. */
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("estabeed-demo-theme"); } catch (e) {}
+    var dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+  })();
+</script>
+<style>
+  :root { --r: 20px; --gap: 24px; --tone: var(--accent-blue); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg-primary); color: var(--text-body); font-family: var(--font-body); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  [hidden] { display: none !important; }
+  .bar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg-primary) 96%, transparent); border-bottom: 1px solid var(--border-subtle); }
+  .barin { max-width: 1040px; margin: 0 auto; padding: 0 16px; min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { font-family: var(--font-display); font-weight: 500; font-size: 16px; color: var(--text-primary); text-decoration: none; }
+  .brand i { font-style: normal; font-family: var(--font-ui); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-body); margin-left: 10px; }
+  .seg { display: inline-flex; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--border-default); padding: 2px; }
+  .seg button { font: 500 13px var(--font-ui); color: var(--text-body); background: none; border: 0; border-radius: 999px; padding: 6px 14px; min-height: 32px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--bg-emphasis); color: var(--text-inverse); }
+  :focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 48px 16px 88px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+  .eyebrow { font: 500 11px var(--font-ui); letter-spacing: .12em; text-transform: uppercase; margin: 0 0 10px; }
+  h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.04; letter-spacing: -.02em; margin: 0; color: var(--text-primary); text-wrap: balance; }
+  .lede { max-width: 64ch; margin: 14px 0 0; font-size: 16px; }
+  .status { display: inline-flex; align-items: center; gap: 8px; font: 12.5px var(--font-ui); margin-top: 14px; padding: 5px 12px; border-radius: 999px; background: var(--bg-secondary); box-shadow: 0 0 0 1px var(--border-subtle); }
+  .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-green); }
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+  .card { background: var(--bg-secondary); border-radius: var(--r); box-shadow: 0 0 0 1px var(--border-subtle); min-width: 0; }
+  .kpi { padding: 24px; display: grid; gap: 6px; align-content: start; }
+  .kic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--tone) 20%, transparent); color: var(--tone); margin-bottom: 10px; }
+  .kic svg { width: 20px; height: 20px; }
+  .kpi .label { font: 500 12px var(--font-ui); letter-spacing: .06em; text-transform: uppercase; }
+  .kpi .v { font: 500 34px/1.05 var(--font-display); letter-spacing: -.02em; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+  .kpi .s { font-size: 13px; }
+  .cdhead { margin: 0; font-size: inherit; }
+  .cdh { display: grid; grid-template-columns: minmax(0, 1fr) 36px; align-items: center; gap: 16px; width: 100%; padding: 22px 24px 22px 28px; background: none; border: 0; text-align: left; cursor: pointer; color: inherit; font: inherit; border-radius: var(--r); }
+  .cdh b { font: 500 22px/1.2 var(--font-display); letter-spacing: -.015em; color: var(--text-primary); }
+  .cdh small { display: block; font-size: 13px; margin-top: 2px; }
+  .chev { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-hover); transition: rotate 200ms; }
+  .chev svg { width: 18px; height: 18px; }
+  .cdh[aria-expanded="true"] .chev { rotate: 180deg; }
+  .cdb { padding: 2px 28px 28px; display: grid; gap: 20px; min-width: 0; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 12px; }
+  .sw { border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px var(--border-subtle); background: var(--bg-primary); }
+  .sw i { display: block; height: 56px; }
+  .sw span { display: block; padding: 8px 10px; font: 12px/1.35 var(--font-ui); }
+  .sw b { display: block; font-weight: 600; color: var(--text-primary); }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { text-align: left; padding: 11px 12px 11px 0; border-top: 1px solid var(--border-subtle); white-space: nowrap; }
+  th { font: 500 11px var(--font-ui); letter-spacing: .08em; text-transform: uppercase; border-top: 0; }
+  .pass { color: var(--text-primary); font-weight: 600; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; background: var(--accent-green); }
+  .dot.warn { background: var(--accent-amber); } .dot.fail { background: var(--accent-coral); }
+  .type { display: grid; gap: 0; }
+  .type > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--border-subtle); }
+  .type > div:first-child { border-top: 0; padding-top: 0; }
+  .type code, code { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .type span { color: var(--text-primary); overflow-wrap: anywhere; }
+  .scale { display: grid; gap: 10px; }
+  .scale div { display: grid; grid-template-columns: 120px minmax(0, 1fr) 56px; gap: 12px; align-items: center; font: 12px var(--font-ui); }
+  .scale i { display: block; height: 14px; background: var(--text-primary); opacity: .8; border-radius: 2px; }
+  .radii { display: flex; flex-wrap: wrap; gap: 14px; }
+  .radii div { width: 88px; height: 64px; background: var(--bg-hover); box-shadow: inset 0 0 0 1px var(--border-default); display: grid; place-items: center; font: 12px var(--font-ui); }
+  .bl { list-style: none; margin: 0; padding: 0; display: grid; }
+  .bl li { position: relative; padding: 11px 0 11px 20px; border-top: 1px solid var(--border-subtle); font-size: 13.5px; max-width: 76ch; }
+  .bl li:first-child { padding-top: 0; border-top: 0; }
+  .bl li::before { content: ""; position: absolute; left: 2px; top: 19px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-blue); }
+  .bl li:first-child::before { top: 8px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { display: inline-flex; align-items: center; font: 500 12px var(--font-ui); padding: 5px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--border-default); color: var(--text-primary); }
+  footer { font-size: 13px; max-width: 76ch; }
+  .err { padding: 14px 16px; border-radius: 12px; box-shadow: 0 0 0 1px var(--accent-coral); }
+  @media (max-width: 760px) {
+    .wrap { padding-block: 28px 64px; gap: 28px; } .stack { gap: 16px; }
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .kpi { padding: 16px; gap: 4px; } .kic { width: 34px; height: 34px; margin-bottom: 6px; } .kpi .v { font-size: 26px; }
+    .cdh { padding: 16px 14px 16px 18px; } .cdh b { font-size: 19px; } .cdb { padding: 2px 16px 18px; }
+    .type > div, .scale div { grid-template-columns: 1fr; gap: 4px; } .scale div { grid-template-columns: 90px minmax(0, 1fr) 48px; }
+    .brand i { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="barin">
+  <a class="brand" href="#top">Estabeed design system<i>Live demo</i></a>
+  <div class="seg" role="group" aria-label="Theme"><button type="button" data-theme-btn="light" aria-pressed="false">Light</button><button type="button" data-theme-btn="dark" aria-pressed="false">Dark</button></div>
+</div></header>
+
+<main class="wrap" id="top">
+  <div>
+    <p class="eyebrow">Design tokens · CSS and JSON</p>
+    <h1>One source for colour, type and spacing</h1>
+    <p class="lede">Everything on this page is rendered from <code>tokens/estabeed-tokens.json</code>, and styled with the CSS variables in <code>tokens/estabeed-tokens.css</code>. Switch theme above to see the semantic tokens change while the primitives stay put.</p>
+    <p class="status" id="status" role="status">Loading tokens…</p>
+  </div>
+
+  <div id="error" class="err" hidden></div>
+
+  <section class="kpis" aria-label="Token counts">
+    <div class="card kpi" style="--tone: var(--accent-blue)"><span class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></span><span class="label">Colours</span><span class="v" id="k-colour">–</span><span class="s">Primitives and accents</span></div>
+    <div class="card kpi" style="--tone: var(--accent-teal)"><span class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20"/><path d="M12 2v20"/><rect width="18" height="18" x="3" y="3" rx="2"/></svg></span><span class="label">Semantic</span><span class="v" id="k-sem">–</span><span class="s">Roles per theme</span></div>
+    <div class="card kpi" style="--tone: var(--accent-amber)"><span class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg></span><span class="label">Type styles</span><span class="v" id="k-type">–</span><span class="s">Three families</span></div>
+    <div class="card kpi" style="--tone: var(--accent-violet)"><span class="kic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20"/><path d="M12 12h10"/></svg></span><span class="label">Themes</span><span class="v">2</span><span class="s">Light and dark</span></div>
+  </section>
+
+  <div class="stack" id="cards"></div>
+
+  <footer>
+    <ul class="bl">
+      <li>The CSS is the shipped file. <code>scripts/build-tokens-json.mjs</code> generates the JSON from it, so tools that prefer JSON can read the same values.</li>
+      <li>Contrast ratios on this page are calculated in the browser from the token values, with the WCAG 2.2 formula.</li>
+      <li>The Estabeed name, the lotus mark, and the brand are not licensed for reuse.</li>
+    </ul>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  var t = null;
+
+  function theme() { return document.documentElement.dataset.theme === "dark" ? "dark" : "light"; }
+  function setTheme(v) {
+    document.documentElement.dataset.theme = v;
+    try { localStorage.setItem("estabeed-demo-theme", v); } catch (e) {}
+    document.querySelectorAll("[data-theme-btn]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.themeBtn === v)); });
+    if (t) renderThemed();
+  }
+  document.querySelectorAll("[data-theme-btn]").forEach(function (b) { b.addEventListener("click", function () { setTheme(b.dataset.themeBtn); }); });
+
+  function lum(hex) {
+    var c = [1, 3, 5].map(function (i) { return parseInt(hex.slice(i, i + 2), 16) / 255; })
+      .map(function (v) { return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function card(key, title, sub, body, open) {
+    var id = "cb-" + key;
+    return '<section class="card"><h2 class="cdhead"><button class="cdh" type="button" data-tg="' + id + '" aria-expanded="' + open + '" aria-controls="' + id + '"><span><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></span><span class="chev">' + CHEV + '</span></button></h2><div class="cdb" id="' + id + '"' + (open ? "" : " hidden") + ">" + body + "</div></section>";
+  }
+
+  function swatches(group) {
+    return '<div class="swatches">' + Object.keys(group).map(function (k) {
+      return '<div class="sw"><i style="background:' + group[k].value + '"></i><span><b>' + esc(k) + "</b>" + esc(group[k].value) + (group[k].ref ? " · " + esc(group[k].ref) : "") + "</span></div>";
+    }).join("") + "</div>";
+  }
+
+  function contrastTable() {
+    var pairs = [["text-primary", "bg-primary"], ["text-body", "bg-primary"], ["text-body", "bg-secondary"], ["text-dark", "bg-primary"], ["text-secondary", "bg-primary"], ["text-secondary", "bg-secondary"], ["text-tertiary", "bg-primary"]];
+    var th = t.color.theme[theme()];
+    var rows = pairs.map(function (p) {
+      var r = ratio(th[p[0]].value, th[p[1]].value);
+      var cls = r >= 4.5 ? "" : r >= 3 ? " warn" : " fail";
+      var txt = r >= 4.5 ? "passes" : r >= 3 ? "large text only" : "fails";
+      return "<tr><td><code>" + p[0] + "</code> on <code>" + p[1] + '</code></td><td class="pass">' + r.toFixed(2) + ':1</td><td><span class="dot' + cls + '"></span>' + txt + "</td></tr>";
+    }).join("");
+    return '<div class="tablewrap"><table><thead><tr><th>Pair</th><th>Ratio</th><th>At 16px</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+  }
+
+  function typeBlock() {
+    return '<div class="type">' + Object.keys(t.type).map(function (k) {
+      var s = t.type[k];
+      var fam = "var(--" + s.family + ")";
+      var up = k === "overline" ? "text-transform:uppercase;" : "";
+      return '<div><code>.' + esc(k) + " · " + s.fontSize + "/" + s.lineHeight + '</code><span style="font-family:' + fam + ";font-size:" + s.fontSize + ";line-height:" + s.lineHeight + ";font-weight:" + s.fontWeight + ";" + up + '">Every project starts with the people it is for.</span></div>';
+    }).join("") + "</div>";
+  }
+
+  function scaleBlock(group, unit) {
+    return '<div class="scale">' + Object.keys(group).map(function (k) {
+      var px = parseFloat(group[k].value) || 0;
+      return "<div><code>" + esc(k) + '</code><span><i style="width:' + Math.min(px, 160) / 160 * 100 + '%"></i></span><span>' + esc(group[k].value) + "</span></div>";
+    }).join("") + "</div>";
+  }
+
+  function radiusBlock() {
+    return '<div class="radii">' + ["radius-sm", "radius-md", "radius-lg", "radius-xl", "radius-2xl", "radius-full"].map(function (k) {
+      return '<div style="border-radius:' + t.radius[k].value + '">' + k.replace("radius-", "") + "</div>";
+    }).join("") + "</div>";
+  }
+
+  function patternBlock() {
+    return '<ul class="bl"><li>Headline tiles carry one number, an icon in a tone, and one line of context.</li><li>Cards open and close, and remember which they were.</li><li>A note of two or more sentences becomes bullets with dividers.</li><li>Status is a dot or a border and always a word, never colour alone.</li></ul>' +
+      '<div class="pills"><span class="pill"><span class="dot"></span>Live</span><span class="pill"><span class="dot warn"></span>Waiting</span><span class="pill"><span class="dot fail"></span>Overdue</span></div>';
+  }
+
+  var themed = null;
+  function renderThemed() {
+    var c = $("#cb-semantic"), x = $("#cb-contrast");
+    if (c) c.innerHTML = '<p>Semantic roles for the <b>' + theme() + "</b> theme. Each one points at a primitive.</p>" + swatches(Object.fromEntries(Object.entries(t.color.theme[theme()]).filter(function (e) { return /^(bg|text)-/.test(e[0]); })));
+    if (x) x.innerHTML = '<p>Calculated now, for the <b>' + theme() + "</b> theme.</p>" + contrastTable();
+  }
+
+  function build() {
+    $("#k-colour").textContent = Object.keys(t.color.primitive).length;
+    $("#k-sem").textContent = Object.keys(t.color.theme.light).length;
+    $("#k-type").textContent = Object.keys(t.type).length;
+    $("#status").textContent = "Loaded " + Object.keys(t.color.primitive).length + " colours, " + Object.keys(t.type).length + " type styles and " + Object.keys(t.spacing).length + " spacing steps from the token JSON";
+    $("#cards").innerHTML =
+      card("primitive", "Colour primitives", "A twelve-step grey scale and seven muted accents", swatches(t.color.primitive), true) +
+      card("semantic", "Semantic colour", "Roles that change with the theme", "", true) +
+      card("contrast", "Contrast", "Text pairs checked against WCAG 2.2", "", true) +
+      card("type", "Typography", "Inter Tight, Hanken Grotesk and Inter", typeBlock(), false) +
+      card("spacing", "Spacing and shape", "A 4px grid and the corner scale", "<h3>Spacing</h3>" + scaleBlock(t.spacing) + "<h3>Radius</h3>" + radiusBlock(), false) +
+      card("patterns", "Tool patterns", "How the tokens come together in a page", patternBlock(), false);
+    renderThemed();
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tg]");
+    if (!b) return;
+    var open = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", String(open));
+    document.getElementById(b.dataset.tg).hidden = !open;
+  });
+
+  setTheme(theme());
+  fetch("../tokens/estabeed-tokens.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (j) { t = j; build(); })
+    .catch(function () {
+      $("#status").textContent = "Tokens did not load";
+      var e = $("#error"); e.hidden = false;
+      e.textContent = "The token JSON could not be loaded. Serve the repository over HTTP (for example with GitHub Pages, or python3 -m http.server) rather than opening this file directly.";
+    });
+})();
+</script>
+</body>
+</html>
