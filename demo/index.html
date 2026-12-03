@@ -6,6 +6,7 @@
 <title>Estabeed design system: live demo</title>
 <meta name="description" content="A live demo of the Estabeed design tokens: colour, type, spacing, contrast and the tool patterns, rendered from the token JSON.">
 <link rel="stylesheet" href="../tokens/estabeed-tokens.css">
+<link rel="stylesheet" href="../components/estabeed-components.css">
 <script>
   /* Follow the system setting unless the reader has chosen a theme. */
   (function () {
@@ -81,6 +82,11 @@
   .pills { display: flex; flex-wrap: wrap; gap: 8px; }
   .pill { display: inline-flex; align-items: center; font: 500 12px var(--font-ui); padding: 5px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--border-default); color: var(--text-primary); }
   footer { font-size: 13px; max-width: 76ch; }
+  .stage { padding: 24px; border-radius: 12px; background: var(--bg-primary); box-shadow: 0 0 0 1px var(--border-subtle); display: grid; gap: 20px; min-width: 0; }
+  .stage > h3 { margin: 0; font: 500 12px var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--text-body); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; align-items: start; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
   .err { padding: 14px 16px; border-radius: 12px; box-shadow: 0 0 0 1px var(--accent-coral); }
   @media (max-width: 760px) {
     .wrap { padding-block: 28px 64px; gap: 28px; } .stack { gap: 16px; }
@@ -195,6 +201,35 @@
     }).join("") + "</div>";
   }
 
+  function componentBlock() {
+    var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>';
+    return [
+      '<p>The five components in <code>components/estabeed-components.css</code>, built only from the semantic tokens. They follow the theme switch above. Hover, press and tab through them to see every state.</p>',
+      '<div class="stage"><h3>Button</h3>',
+      '<div class="row"><button type="button" class="eb-btn eb-btn--primary">Primary</button><button type="button" class="eb-btn eb-btn--secondary">Secondary</button><button type="button" class="eb-btn eb-btn--ghost">Ghost</button><a href="#top" class="eb-btn eb-btn--secondary">As a link</a></div>',
+      '<div class="row"><button type="button" class="eb-btn eb-btn--primary eb-btn--sm">Small</button><button type="button" class="eb-btn eb-btn--secondary eb-btn--sm">Small</button><button type="button" class="eb-btn eb-btn--primary" disabled>Disabled</button><button type="button" class="eb-btn eb-btn--secondary" disabled>Disabled</button></div></div>',
+      '<div class="stage"><h3>Input</h3><div class="fields">',
+      '<div class="eb-field"><label for="demo-name">Name</label><input class="eb-input" id="demo-name" type="text" placeholder="Your name" aria-describedby="demo-name-hint"><p class="eb-hint" id="demo-name-hint">As it appears on your invoice.</p></div>',
+      '<div class="eb-field"><label for="demo-email">Email</label><input class="eb-input" id="demo-email" type="email" value="david@" aria-invalid="true" aria-describedby="demo-email-err"><p class="eb-error" id="demo-email-err">Error: enter an email address such as name@example.com.</p></div>',
+      '<div class="eb-field"><label for="demo-ref">Reference</label><input class="eb-input" id="demo-ref" type="text" value="INV-0113" disabled></div>',
+      '</div></div>',
+      '<div class="stage"><h3>Card</h3><div class="fields">',
+      '<div class="eb-card"><h3>Static card</h3><p>Holds a title and a short paragraph. No behaviour.</p></div>',
+      '<a class="eb-card eb-card--link" href="#top"><h3>Link card</h3><p>The whole card is one link. Hover, press and tab to it.</p></a>',
+      '</div></div>',
+      '<div class="stage"><h3>Tile</h3><div class="tiles">',
+      '<div class="eb-tile eb-tone-teal"><span class="eb-tile__icon">' + ICON + '</span><span class="eb-tile__label">Done</span><span class="eb-tile__value">12</span><span class="eb-tile__note">Closed this month</span></div>',
+      '<div class="eb-tile eb-tone-amber"><span class="eb-tile__icon">' + ICON + '</span><span class="eb-tile__label">In progress</span><span class="eb-tile__value">3</span><span class="eb-tile__note">Under way today</span></div>',
+      '<div class="eb-tile eb-tone-coral"><span class="eb-tile__icon">' + ICON + '</span><span class="eb-tile__label">Overdue</span><span class="eb-tile__value">1</span><span class="eb-tile__note">Needs a decision</span></div>',
+      '</div></div>',
+      '<div class="stage"><h3>Accordion</h3><div class="eb-accordion">',
+      '<details name="demo-acc" open><summary>What is in a component?</summary><div class="eb-accordion__body">Markup, one stylesheet, and a list of states. No script is needed for this one: it is a native details element.</div></details>',
+      '<details name="demo-acc"><summary>Can I open more than one?</summary><div class="eb-accordion__body">Yes. Remove the shared name attribute and each item opens on its own.</div></details>',
+      '<details name="demo-acc"><summary>Does it work from the keyboard?</summary><div class="eb-accordion__body">Tab to a title, then press Enter or Space. The browser announces whether it is open or closed.</div></details>',
+      '</div></div>'
+    ].join("");
+  }
+
   function patternBlock() {
     return '<ul class="bl"><li>Headline tiles carry one number, an icon in a tone, and one line of context.</li><li>Cards open and close, and remember which they were.</li><li>A note of two or more sentences becomes bullets with dividers.</li><li>Status is a dot or a border and always a word, never colour alone.</li></ul>' +
       '<div class="pills"><span class="pill"><span class="dot"></span>Live</span><span class="pill"><span class="dot warn"></span>Waiting</span><span class="pill"><span class="dot fail"></span>Overdue</span></div>';
@@ -216,6 +251,7 @@
       card("primitive", "Colour primitives", "A twelve-step grey scale and seven muted accents", swatches(t.color.primitive), true) +
       card("semantic", "Semantic colour", "Roles that change with the theme", "", true) +
       card("contrast", "Contrast", "Text pairs checked against WCAG 2.2", "", true) +
+      card("components", "Components", "Button, input, card, tile and accordion, with their states", componentBlock(), true) +
       card("type", "Typography", "Inter Tight, Hanken Grotesk and Inter", typeBlock(), false) +
       card("spacing", "Spacing and shape", "A 4px grid and the corner scale", "<h3>Spacing</h3>" + scaleBlock(t.spacing) + "<h3>Radius</h3>" + radiusBlock(), false) +
       card("patterns", "Tool patterns", "How the tokens come together in a page", patternBlock(), false);
