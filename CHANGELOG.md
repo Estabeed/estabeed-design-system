@@ -8,6 +8,7 @@ Dates, not version numbers: the system changes when the Brand Master changes, an
 - Added `scripts/check-contrast.mjs`, which prints WCAG contrast ratios for the text and surface pairs.
 - Added the live demo in `demo/`, rendered from the token JSON, with a light and dark switch.
 - Added `docs/artifact-patterns.md`: headline tiles, collapsible cards, bulleted notes, measures, and phone rules for internal tools.
+- Licensed the code, tokens, scripts, demo, and documentation under MIT. The Estabeed name and the lotus mark in `assets/` stay reserved, and the README says so.
 - Corrected one figure: `grey-500` on white is 3.83:1, not 3.96:1. The rule it supports (use it only at 18px and up) is unchanged.
 
 ## 2 December 2026

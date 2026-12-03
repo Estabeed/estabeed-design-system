@@ -92,6 +92,6 @@ Plain, calm, and precise. British English, no em dashes, no contractions, no hyp
 
 This is tokens, type classes, and written patterns. It is not a component library: there are no buttons or inputs to import. The tokens come from my Figma Brand Master, and the website is built in Framer, so the CSS is the code-side record of values that live in Figma. It is used on my own tools; it has not been tested by a team.
 
-## Rights
+## Licence
 
-The tokens are here to read and learn from. The Estabeed name, the lotus mark, and the brand are mine and are not licensed for reuse. See [LICENSE](LICENSE).
+The code, tokens, scripts, demo, and documentation are [MIT licensed](LICENSE): use them, fork them, and adapt them. The Estabeed name, the lotus mark (the files in `assets/`), and the brand identity are mine and are not covered by that licence. Please use your own name and mark.
