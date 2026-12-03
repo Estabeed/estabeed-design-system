@@ -4,6 +4,8 @@ Dates, not version numbers: the system changes when the Brand Master changes, an
 
 ## 3 December 2026
 
+- Added a component layer, `components/estabeed-components.css`: button, input, card, tile, and accordion, built only from the semantic tokens, each with its states, and shown live in the demo. `docs/components.md` maps every property to its token and its Figma variable.
+- The contrast check now also covers the pairs the components use: button labels, input text, the outline of an input or secondary button and the focus ring at 3:1, card text, and the invalid-field outline. A failing pair fails the CI check.
 - Added a GitHub Action, `.github/workflows/check.yml`: on every push to `main` and every pull request it rebuilds `tokens/estabeed-tokens.json` from the CSS and fails if the committed JSON differs, then runs the contrast check.
 - `scripts/check-contrast.mjs` now has a minimum for each pair (7:1 for primary text, 4.5:1 for body text, 3:1 where the README allows large text only) and exits with code 1 if a pair falls below it. `text-tertiary` on light has no minimum, because it is for placeholders and disabled states.
 - Added `npm run check`, which runs both steps locally.

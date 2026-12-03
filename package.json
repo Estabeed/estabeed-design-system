@@ -2,7 +2,7 @@
   "name": "estabeed-design-system",
   "private": true,
   "type": "module",
-  "description": "Design tokens, patterns and a live demo for estabeed.design and the tools around it.",
+  "description": "Design tokens, five components, patterns and a live demo for estabeed.design and the tools around it.",
   "scripts": {
     "tokens": "node scripts/build-tokens-json.mjs",
     "contrast": "node scripts/check-contrast.mjs",

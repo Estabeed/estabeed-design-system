@@ -2,13 +2,14 @@
 
 [![Check tokens](https://github.com/Estabeed/estabeed-design-system/actions/workflows/check.yml/badge.svg)](https://github.com/Estabeed/estabeed-design-system/actions/workflows/check.yml)
 
-Design tokens, patterns, and a live demo for [estabeed.design](https://estabeed.design), the studio of David Esteban, a London-based UX/UI designer. One visual language for the website and the internal tools around it: monochrome, editorial, and calm.
+Design tokens, five components, patterns, and a live demo for [estabeed.design](https://estabeed.design), the studio of David Esteban, a London-based UX/UI designer. One visual language for the website and the internal tools around it: monochrome, editorial, and calm.
 
 [![The live demo, light theme](docs/demo-screenshot.jpg)](https://estabeed.github.io/estabeed-design-system/demo/)
 
 **[Open the live demo](https://estabeed.github.io/estabeed-design-system/demo/)**: every swatch, type style, and contrast ratio on it is rendered from the token JSON, in light and dark.
 
 - [Case study: how and why I built it](CASE-STUDY.md)
+- [Components](docs/components.md): button, input, card, tile, accordion, with a Figma variable to token map
 - [Internal tool patterns](docs/artifact-patterns.md): tiles, collapsible cards, bulleted notes
 - [Changelog](CHANGELOG.md)
 
@@ -17,6 +18,7 @@ Design tokens, patterns, and a live demo for [estabeed.design](https://estabeed.
 ```html
 <html data-theme="dark"> <!-- "light" is the default; omit it to follow the system setting -->
 <link rel="stylesheet" href="tokens/estabeed-tokens.css">
+<link rel="stylesheet" href="components/estabeed-components.css"> <!-- optional: button, input, card, tile, accordion -->
 <body style="background: var(--bg-primary); color: var(--text-body)">
   <h1 class="display-lg" style="color: var(--text-primary)">Every project starts with the people it is for.</h1>
 </body>
@@ -36,9 +38,11 @@ No dependencies. Node 18 or later for the scripts.
 ```
 tokens/estabeed-tokens.css    the shipped file: custom properties and type classes
 tokens/estabeed-tokens.json   the same values as JSON, with each alias kept as a ref
+components/                   estabeed-components.css: button, input, card, tile, accordion
 scripts/                      build-tokens-json.mjs, check-contrast.mjs
 .github/workflows/check.yml   the CI check, described below
 demo/index.html               the live demo, rendered from the JSON
+docs/components.md            states, and each property mapped to its token and Figma variable
 docs/artifact-patterns.md     how the tokens come together in a tool
 assets/                       the lotus mark, one tile per theme
 ```
@@ -96,7 +100,7 @@ Plain, calm, and precise. British English, no em dashes, no contractions, no hyp
 
 ## Scope
 
-This is tokens, type classes, and written patterns. It is not a component library: there are no buttons or inputs to import. The tokens come from my Figma Brand Master, and the website is built in Framer, so the CSS is the code-side record of values that live in Figma. It is used on my own tools; it has not been tested by a team.
+This is tokens, type classes, five components, and written patterns. The components are button, input, card, tile, and accordion, in plain CSS and HTML with no script and no framework. It is not a full library: there is no select, checkbox, modal, or table. The tokens come from my Figma Brand Master, and the website is built in Framer, so the CSS is the code-side record of values that live in Figma. It is used on my own tools; it has not been tested by a team.
 
 ## Licence
 
