@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Social preview, 1280 by 640</title>
+<!-- Source for assets/social-preview.png. Render at 1280 by 640. -->
+<link rel="stylesheet" href="../tokens/estabeed-tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1280px; height: 640px; overflow: hidden; background: var(--grey-975); }
+  .frame { position: relative; width: 1280px; height: 640px; padding: 72px 80px; background: var(--grey-975); color: var(--grey-300); display: grid; grid-template-rows: auto 1fr auto; }
+  .mark { width: 96px; height: 96px; border-radius: 20px; display: block; }
+  .copy { align-self: center; }
+  h1 { margin: 0; font: 500 88px/92px var(--font-display); color: var(--white); }
+  p { margin: 24px 0 0; font: 400 30px/42px var(--font-body); color: var(--grey-300); max-width: 880px; }
+  .foot { display: grid; gap: 20px; }
+  .scale { display: grid; grid-template-columns: repeat(12, 1fr); height: 40px; border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 1px var(--grey-850); }
+  .url { font: 500 20px/24px var(--font-ui); color: var(--grey-500); }
+</style>
+</head>
+<body>
+<div class="frame">
+  <img class="mark" src="estabeed-mark-dark-tile.svg" alt="">
+  <div class="copy">
+    <h1>Estabeed design system</h1>
+    <p>Tokens, five components, and a live demo. Light and dark, checked against WCAG 2.2.</p>
+  </div>
+  <div class="foot">
+    <div class="scale">
+      <i style="background:var(--grey-1000)"></i><i style="background:var(--grey-975)"></i><i style="background:var(--grey-950)"></i><i style="background:var(--grey-900)"></i><i style="background:var(--grey-850)"></i><i style="background:var(--grey-700)"></i><i style="background:var(--grey-500)"></i><i style="background:var(--grey-300)"></i><i style="background:var(--grey-200)"></i><i style="background:var(--grey-100)"></i><i style="background:var(--grey-50)"></i><i style="background:var(--white)"></i>
+    </div>
+    <div class="url">estabeed.github.io/estabeed-design-system</div>
+  </div>
+</div>
+</body>
+</html>
