@@ -1,0 +1,197 @@
+/* Estabeed components: button, input, card, tile and accordion.
+ * Built only from the semantic tokens in ../tokens/estabeed-tokens.css, so every
+ * component follows the light and dark themes with no extra rules. Load the tokens first.
+ * Classes start with eb- so they do not collide with a page's own CSS.
+ *
+ * Each component lists its states in a comment. Contrast for the pairs used here is
+ * checked by scripts/check-contrast.mjs. Which Figma variable each property binds to is
+ * in docs/components.md.
+ */
+
+/* Shared: one focus ring for every control. */
+.eb-btn:focus-visible,
+.eb-input:focus-visible,
+.eb-card--link:focus-visible,
+.eb-accordion summary:focus-visible {
+  outline: var(--stroke-thick) solid var(--text-primary);
+  outline-offset: var(--spacing-2xs);
+}
+
+/* Button
+ * Variants: primary (filled), secondary (outlined), ghost (no outline).
+ * Sizes: default 40px tall, small 32px.
+ * States: rest, hover, pressed, focus-visible, disabled. Use the disabled attribute, or
+ * aria-disabled="true" on a link. A disabled button is exempt from contrast by design. */
+.eb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  min-height: 40px;
+  padding: 0 var(--spacing-md);
+  font: 500 14px/20px var(--font-ui);
+  color: var(--text-primary);
+  background: transparent;
+  border: var(--stroke-default) solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 150ms, border-color 150ms;
+}
+.eb-btn--sm { min-height: 32px; padding: 0 var(--spacing-sm); font-size: 12px; line-height: 18px; }
+
+.eb-btn--primary { background: var(--bg-emphasis); color: var(--text-inverse); }
+.eb-btn--primary:hover { background: color-mix(in srgb, var(--bg-emphasis) 86%, var(--bg-primary)); }
+.eb-btn--primary:active { background: color-mix(in srgb, var(--bg-emphasis) 72%, var(--bg-primary)); }
+
+.eb-btn--secondary { border-color: var(--border-strong); }
+.eb-btn--secondary:hover { background: var(--bg-hover); }
+.eb-btn--secondary:active { background: var(--bg-active); }
+
+.eb-btn--ghost:hover { background: var(--bg-hover); }
+.eb-btn--ghost:active { background: var(--bg-active); }
+
+.eb-btn:disabled,
+.eb-btn[aria-disabled="true"] {
+  background: var(--bg-disabled);
+  color: var(--text-disabled);
+  border-color: var(--border-disabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Input
+ * Markup: .eb-field holds a label, the input, and an optional hint or error.
+ * States: rest, hover, focus, filled, disabled, invalid (aria-invalid="true").
+ * The outline uses border-strong because the lighter border tokens fall below 3:1 against
+ * the page, and a control's edge has to be visible. An invalid field also gets a message
+ * that starts with the word "Error", never colour alone. */
+.eb-field { display: grid; gap: var(--spacing-xs); }
+.eb-field label { font: 500 14px/18px var(--font-display); color: var(--text-primary); }
+.eb-hint { font: 400 12px/18px var(--font-body); color: var(--text-body); margin: 0; }
+.eb-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 var(--spacing-sm);
+  font: 400 14px/20px var(--font-body);
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  border: var(--stroke-default) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color 150ms, box-shadow 150ms;
+}
+.eb-input::placeholder { color: var(--text-tertiary); }
+.eb-input:hover { box-shadow: inset 0 0 0 var(--stroke-default) var(--border-strong); }
+.eb-input:focus-visible { box-shadow: inset 0 0 0 var(--stroke-default) var(--text-primary); border-color: var(--text-primary); }
+.eb-input:disabled {
+  background: var(--bg-disabled);
+  color: var(--text-disabled);
+  border-color: var(--border-disabled);
+  cursor: not-allowed;
+}
+.eb-input[aria-invalid="true"] { border-color: var(--accent-coral); box-shadow: inset 0 0 0 var(--stroke-default) var(--accent-coral); }
+.eb-error { font: 500 12px/18px var(--font-body); color: var(--text-primary); margin: 0; display: flex; gap: var(--spacing-xs); align-items: baseline; }
+.eb-error::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-coral); }
+
+/* Card
+ * Static by default. Add eb-card--link to an <a> to make the whole card a link.
+ * States: rest, and for the link variant hover, pressed, focus-visible.
+ * Set --eb-card-radius to 20px to match the internal tool patterns in docs/artifact-patterns.md. */
+.eb-card {
+  --eb-card-radius: var(--radius-md);
+  display: block;
+  padding: var(--spacing-lg);
+  color: var(--text-body);
+  background: var(--bg-secondary);
+  border: var(--stroke-default) solid var(--border-subtle);
+  border-radius: var(--eb-card-radius);
+  text-decoration: none;
+  min-width: 0;
+}
+.eb-card h3 { margin: 0 0 var(--spacing-xs); font: 500 20px/24px var(--font-display); color: var(--text-primary); }
+.eb-card p { margin: 0; font: 400 14px/20px var(--font-body); }
+.eb-card--link { transition: background-color 150ms, border-color 150ms; }
+.eb-card--link:hover { background: var(--bg-hover); border-color: var(--border-default); }
+.eb-card--link:active { background: var(--bg-active); }
+
+/* Tile
+ * A headline number: icon, label, value, one line of context. Set a tone with
+ * eb-tone-green, -blue, -teal, -amber, -coral, -violet or -pink. The tone colours the icon
+ * only. Always pair a tone with a word in the label or the context line. */
+.eb-tile {
+  --eb-tone: var(--accent-blue);
+  display: grid;
+  gap: var(--spacing-xs);
+  align-content: start;
+  padding: var(--spacing-lg);
+  background: var(--bg-secondary);
+  border: var(--stroke-default) solid var(--border-subtle);
+  border-radius: var(--eb-card-radius, var(--radius-md));
+  min-width: 0;
+}
+.eb-tone-green { --eb-tone: var(--accent-green); }
+.eb-tone-blue { --eb-tone: var(--accent-blue); }
+.eb-tone-teal { --eb-tone: var(--accent-teal); }
+.eb-tone-amber { --eb-tone: var(--accent-amber); }
+.eb-tone-coral { --eb-tone: var(--accent-coral); }
+.eb-tone-violet { --eb-tone: var(--accent-violet); }
+.eb-tone-pink { --eb-tone: var(--accent-pink); }
+.eb-tile__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--spacing-sm);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--eb-tone) 20%, transparent);
+  color: var(--eb-tone);
+}
+.eb-tile__icon svg { width: 20px; height: 20px; }
+.eb-tile__label { font: 500 12px/16px var(--font-display); color: var(--text-body); }
+.eb-tile__value { font: 500 32px/36px var(--font-display); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.eb-tile__note { font: 400 12px/18px var(--font-body); color: var(--text-body); }
+
+/* Accordion
+ * Built on <details> and <summary>, so the keyboard, the screen reader and the open state
+ * come from the browser. Give a group of items a shared name attribute to allow one open at
+ * a time. States: closed, open, hover, focus-visible. */
+.eb-accordion { border-top: var(--stroke-default) solid var(--border-subtle); }
+.eb-accordion details { border-bottom: var(--stroke-default) solid var(--border-subtle); }
+.eb-accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  min-height: 48px;
+  padding: var(--spacing-sm) var(--spacing-sm);
+  font: 500 16px/20px var(--font-display);
+  color: var(--text-primary);
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--radius-sm);
+}
+.eb-accordion summary::-webkit-details-marker { display: none; }
+.eb-accordion summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: var(--spacing-xs);
+  border-right: var(--stroke-medium) solid var(--icon-primary);
+  border-bottom: var(--stroke-medium) solid var(--icon-primary);
+  rotate: 45deg;
+  translate: 0 -2px;
+  transition: rotate 200ms, translate 200ms;
+}
+.eb-accordion summary:hover { background: var(--bg-hover); }
+.eb-accordion details[open] > summary::after { rotate: 225deg; translate: 0 2px; }
+.eb-accordion__body { padding: var(--spacing-xs) var(--spacing-sm) var(--spacing-md); font: 400 14px/20px var(--font-body); color: var(--text-body); max-width: 68ch; }
+
+@media (max-width: 760px) {
+  .eb-card, .eb-tile { padding: var(--spacing-md); }
+  .eb-tile__icon { width: 34px; height: 34px; margin-bottom: var(--spacing-xs); }
+  .eb-tile__value { font-size: 24px; line-height: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eb-btn, .eb-input, .eb-card--link, .eb-accordion summary::after { transition: none; }
+}
