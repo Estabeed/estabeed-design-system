@@ -4,6 +4,11 @@ Dates, not version numbers: the system changes when the Brand Master changes, an
 
 ## 3 December 2026
 
+Version 1.0.0. The first tagged release: the token names, the type classes, and the five component classes are now stable, and the versioning rules are in [docs/usage.md](docs/usage.md).
+
+- Added `docs/usage.md`: how to get the files, switch themes, read the JSON, change a token, and what each kind of version means.
+- Added `docs/guidelines.md`: the rules for choosing a token, each with the measured reason.
+- Added `assets/social-preview.png`, with its HTML source `assets/social-preview.html`, for the link preview on GitHub.
 - Added a component layer, `components/estabeed-components.css`: button, input, card, tile, and accordion, built only from the semantic tokens, each with its states, and shown live in the demo. `docs/components.md` maps every property to its token and its Figma variable.
 - The contrast check now also covers the pairs the components use: button labels, input text, the outline of an input or secondary button and the focus ring at 3:1, card text, and the invalid-field outline. A failing pair fails the CI check.
 - Added a GitHub Action, `.github/workflows/check.yml`: on every push to `main` and every pull request it rebuilds `tokens/estabeed-tokens.json` from the CSS and fails if the committed JSON differs, then runs the contrast check.

@@ -9,6 +9,8 @@ Design tokens, five components, patterns, and a live demo for [estabeed.design](
 **[Open the live demo](https://estabeed.github.io/estabeed-design-system/demo/)**: every swatch, type style, and contrast ratio on it is rendered from the token JSON, in light and dark.
 
 - [Case study: how and why I built it](CASE-STUDY.md)
+- [Using the system](docs/usage.md): get the files, switch themes, read the JSON, change a token, versions
+- [Guidelines](docs/guidelines.md): the rules for choosing a token, with the reason for each
 - [Components](docs/components.md): button, input, card, tile, accordion, with a Figma variable to token map
 - [Internal tool patterns](docs/artifact-patterns.md): tiles, collapsible cards, bulleted notes
 - [Changelog](CHANGELOG.md)
@@ -42,9 +44,11 @@ components/                   estabeed-components.css: button, input, card, tile
 scripts/                      build-tokens-json.mjs, check-contrast.mjs
 .github/workflows/check.yml   the CI check, described below
 demo/index.html               the live demo, rendered from the JSON
+docs/usage.md                 how to use the files, themes, JSON, and versions
+docs/guidelines.md            the rules for choosing a token, with the reasons
 docs/components.md            states, and each property mapped to its token and Figma variable
 docs/artifact-patterns.md     how the tokens come together in a tool
-assets/                       the lotus mark, one tile per theme
+assets/                       the lotus mark, one tile per theme, and the social preview
 ```
 
 ## How it works

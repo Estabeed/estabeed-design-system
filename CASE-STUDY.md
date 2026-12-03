@@ -39,6 +39,10 @@ A second test was a cold build: one services page made from the brand book and t
 
 On 3 December 2026 I added a page of patterns drawn from redesigning three of my own tools: headline tiles with icons, cards that open and close and remember which they were, notes as short bulleted lists, 20px corners and 24px gaps. The page, [docs/artifact-patterns.md](docs/artifact-patterns.md), carries the measures, the starter tokens, and the phone rules. The system now says how a page is laid out, not only which colours and type it uses.
 
+## Components, checks, and a first release
+
+On 3 December 2026 the system gained five components (button, input, card, tile, accordion), built only from the semantic tokens, with each property mapped to its Figma variable. A GitHub Action now rebuilds the token JSON and runs the contrast check on every change, and it covers the pairs the components use, so a token edit that breaks readability fails before it reaches `main`. The first release, 1.0.0, came with a usage guide and a page of guidelines that gives the measured reason for each rule.
+
 ## What changed
 
 New tools now start from the tokens, so they match the website from the first draft. Changes happen in one place: update the Brand Master, regenerate the tokens, and every page follows.
