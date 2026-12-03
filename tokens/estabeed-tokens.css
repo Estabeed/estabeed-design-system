@@ -1,0 +1,212 @@
+/* Estabeed design tokens, from the Figma Brand Master; they match estabeed.design.
+ * Light theme by default; dark follows the reader's system setting, and
+ * data-theme="light" or "dark" on <html> overrides it.
+ * Fonts: Inter Tight (display, headings, caption, overline), Hanken Grotesk
+ * (all body text), Inter (links, fine print).
+ */
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap');
+
+:root, [data-theme="light"] {
+  --grey-1000: #0a0a0d;
+  --grey-975: #101013;
+  --grey-950: #18181b;
+  --grey-900: #1f1f23;
+  --grey-850: #26262b;
+  --grey-700: #3f3f46;
+  --grey-500: #818190;
+  --grey-300: #cacad4;
+  --grey-200: #e4e4e9;
+  --grey-100: #f4f4f5;
+  --grey-50: #fafafa;
+  --white: #ffffff;
+  --accent-green: #5ac47d;
+  --accent-blue: #5e7fa3;
+  --accent-teal: #5c9b8b;
+  --accent-amber: #c9a24b;
+  --accent-coral: #c57b6b;
+  --accent-violet: #897aa6;
+  --accent-pink: #c98bb0;
+  --text-primary: var(--grey-950);
+  --text-secondary: var(--grey-500);
+  --text-tertiary: var(--grey-300);
+  --text-dark: var(--grey-700);
+  --text-body: var(--grey-700);
+  --text-inverse: var(--white);
+  --text-disabled: var(--grey-300);
+  --bg-primary: var(--white);
+  --bg-secondary: var(--grey-100);
+  --bg-tertiary: var(--grey-50);
+  --bg-hover: var(--grey-200);
+  --bg-active: var(--grey-300);
+  --bg-disabled: var(--grey-100);
+  --bg-muted: var(--grey-200);
+  --bg-emphasis: var(--grey-950);
+  --border-default: var(--grey-300);
+  --border-subtle: var(--grey-200);
+  --border-strong: var(--grey-700);
+  --border-disabled: var(--grey-200);
+  --icon-primary: var(--grey-950);
+  --icon-secondary: var(--grey-500);
+  --icon-tertiary: var(--grey-300);
+  --overlay-light: var(--grey-50);
+  --overlay-dark: var(--grey-950);
+  --shadow-xs: 0 1px 1px rgba(24, 24, 27, 0.03);
+  --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05);
+  --shadow-md: 0 4px 12px rgba(24, 24, 27, 0.08);
+  --shadow-lg: 0 8px 24px rgba(24, 24, 27, 0.12);
+  --shadow-xl: 0 12px 32px -4px rgba(24, 24, 27, 0.15);
+  --shadow-2xl: 0 24px 48px -8px rgba(24, 24, 27, 0.2);
+  --shadow-inner: inset 0 2px 4px rgba(24, 24, 27, 0.06);
+  --shadow-outline: 0 0 0 1px rgba(24, 24, 27, 0.05);
+  --shadow-elevated: 0 1px 2px rgba(24, 24, 27, 0.04), 0 4px 16px rgba(24, 24, 27, 0.08), 0 12px 32px -4px rgba(24, 24, 27, 0.12);
+}
+[data-theme="dark"] {
+  --text-primary: var(--white);
+  --text-secondary: var(--grey-300);
+  --text-tertiary: var(--grey-500);
+  --text-dark: var(--grey-100);
+  --text-body: var(--grey-300);
+  --text-inverse: var(--grey-950);
+  --text-disabled: var(--grey-700);
+  --bg-primary: var(--grey-975);
+  --bg-secondary: var(--grey-900);
+  --bg-tertiary: var(--grey-950);
+  --bg-hover: var(--grey-850);
+  --bg-active: var(--grey-700);
+  --bg-disabled: var(--grey-900);
+  --bg-muted: var(--grey-850);
+  --bg-emphasis: var(--grey-100);
+  --border-default: var(--grey-700);
+  --border-subtle: var(--grey-850);
+  --border-strong: var(--grey-500);
+  --border-disabled: var(--grey-850);
+  --icon-primary: var(--white);
+  --icon-secondary: var(--grey-300);
+  --icon-tertiary: var(--grey-500);
+  --overlay-light: var(--grey-900);
+  --overlay-dark: var(--grey-1000);
+}
+:root {
+  --spacing-0: 0px;
+  --spacing-2xs: 2px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+  --spacing-4xl: 96px;
+  --spacing-5xl: 128px;
+  --spacing-6xl: 160px;
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --radius-4xl: 48px;
+  --radius-full: 9999px;
+  --space-0: 0px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-72: 72px;
+  --space-96: 96px;
+  --stroke-0: 0px;
+  --stroke-xs: 0.25px;
+  --stroke-thin: 0.5px;
+  --stroke-default: 1px;
+  --stroke-medium: 1.5px;
+  --stroke-thick: 2px;
+  --stroke-heavy: 4px;
+  --stroke-xl: 6px;
+  --stroke-2xl: 8px;
+  --stroke-3xl: 12px;
+  --breakpoint-mobile: 375px;
+  --breakpoint-mobile-lg: 428px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-laptop: 1024px;
+  --breakpoint-desktop: 1280px;
+  --breakpoint-desktop-lg: 1440px;
+  --breakpoint-desktop-xl: 1920px;
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --grid-mobile-columns: 4;
+  --grid-tablet-columns: 8;
+  --grid-desktop-columns: 12;
+  --grid-mobile-gutter: 16px;
+  --grid-tablet-gutter: 24px;
+  --grid-desktop-gutter: 32px;
+  --grid-mobile-margin: 16px;
+  --grid-tablet-margin: 32px;
+  --grid-desktop-margin: 64px;
+  --frame-desktop: 1280px;
+  --frame-tablet: 768px;
+  --frame-mobile: 375px;
+  --font-display: 'Inter Tight', system-ui, sans-serif;
+  --font-body: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+}
+.display-xl { font-family: var(--font-display); font-size: 64px; line-height: 68px; font-weight: 500; }
+.display-lg { font-family: var(--font-display); font-size: 48px; line-height: 52px; font-weight: 500; }
+.display { font-family: var(--font-display); font-size: 36px; line-height: 40px; font-weight: 500; }
+.h1 { font-family: var(--font-display); font-size: 32px; line-height: 36px; font-weight: 500; }
+.h2 { font-family: var(--font-display); font-size: 24px; line-height: 28px; font-weight: 500; }
+.h3 { font-family: var(--font-display); font-size: 20px; line-height: 24px; font-weight: 500; }
+.h4 { font-family: var(--font-display); font-size: 16px; line-height: 20px; font-weight: 500; }
+.h5 { font-family: var(--font-display); font-size: 14px; line-height: 18px; font-weight: 500; }
+.h6 { font-family: var(--font-display); font-size: 12px; line-height: 16px; font-weight: 500; }
+.body-3xl { font-family: var(--font-body); font-size: 28px; line-height: 42px; font-weight: 400; }
+.body-2xl { font-family: var(--font-body); font-size: 24px; line-height: 36px; font-weight: 400; }
+.body-xl { font-family: var(--font-body); font-size: 20px; line-height: 30px; font-weight: 400; }
+.body-lg { font-family: var(--font-body); font-size: 16px; line-height: 24px; font-weight: 400; }
+.body { font-family: var(--font-body); font-size: 14px; line-height: 20px; font-weight: 400; }
+.body-sm { font-family: var(--font-body); font-size: 12px; line-height: 18px; font-weight: 400; }
+.body-xs { font-family: var(--font-body); font-size: 10px; line-height: 16px; font-weight: 400; }
+.body-2xs { font-family: var(--font-body); font-size: 8px; line-height: 12px; font-weight: 400; }
+.caption { font-family: var(--font-display); font-size: 12px; line-height: 16px; font-weight: 500; }
+.caption-sm { font-family: var(--font-ui); font-size: 10px; line-height: 14px; font-weight: 500; }
+.overline { font-family: var(--font-display); font-size: 10px; line-height: 14px; font-weight: 600; }
+.link { font-family: var(--font-ui); font-size: 14px; line-height: 20px; font-weight: 500; }
+.link-sm { font-family: var(--font-ui); font-size: 12px; line-height: 18px; font-weight: 500; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --text-primary: var(--white);
+    --text-secondary: var(--grey-300);
+    --text-tertiary: var(--grey-500);
+    --text-dark: var(--grey-100);
+    --text-body: var(--grey-300);
+    --text-inverse: var(--grey-950);
+    --text-disabled: var(--grey-700);
+    --bg-primary: var(--grey-975);
+    --bg-secondary: var(--grey-900);
+    --bg-tertiary: var(--grey-950);
+    --bg-hover: var(--grey-850);
+    --bg-active: var(--grey-700);
+    --bg-disabled: var(--grey-900);
+    --bg-muted: var(--grey-850);
+    --bg-emphasis: var(--grey-100);
+    --border-default: var(--grey-700);
+    --border-subtle: var(--grey-850);
+    --border-strong: var(--grey-500);
+    --border-disabled: var(--grey-850);
+    --icon-primary: var(--white);
+    --icon-secondary: var(--grey-300);
+    --icon-tertiary: var(--grey-500);
+    --overlay-light: var(--grey-900);
+    --overlay-dark: var(--grey-1000);
+  }
+}
+.overline { text-transform: uppercase; }
