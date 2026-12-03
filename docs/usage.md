@@ -94,7 +94,7 @@ Figma variable names use a slash where the CSS uses a hyphen: `text/primary` is 
 
 ## Versions
 
-The system is versioned from 1.0.0, and the [changelog](../CHANGELOG.md) is dated as well.
+The system is versioned from 1.0.0, and the [changelog](../CHANGELOG.md) is dated as well. These rules were confirmed on 3 December 2026.
 
 - **Major:** a token, class, or component is renamed or removed, so a page that uses it would break.
 - **Minor:** something is added: a token, a component, a variant.
