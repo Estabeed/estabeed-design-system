@@ -6,6 +6,7 @@
   "scripts": {
     "tokens": "node scripts/build-tokens-json.mjs",
     "contrast": "node scripts/check-contrast.mjs",
+    "check": "node scripts/build-tokens-json.mjs && node scripts/check-contrast.mjs",
     "demo": "python3 -m http.server 8000"
   },
   "author": "David Esteban",

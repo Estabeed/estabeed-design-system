@@ -1,5 +1,7 @@
 # Estabeed design system
 
+[![Check tokens](https://github.com/Estabeed/estabeed-design-system/actions/workflows/check.yml/badge.svg)](https://github.com/Estabeed/estabeed-design-system/actions/workflows/check.yml)
+
 Design tokens, patterns, and a live demo for [estabeed.design](https://estabeed.design), the studio of David Esteban, a London-based UX/UI designer. One visual language for the website and the internal tools around it: monochrome, editorial, and calm.
 
 [![The live demo, light theme](docs/demo-screenshot.jpg)](https://estabeed.github.io/estabeed-design-system/demo/)
@@ -22,7 +24,8 @@ Design tokens, patterns, and a live demo for [estabeed.design](https://estabeed.
 
 ```sh
 npm run tokens     # regenerate tokens/estabeed-tokens.json from the CSS
-npm run contrast   # print contrast ratios for the text and surface pairs
+npm run contrast   # print contrast ratios; exits with an error if a pair falls below its minimum
+npm run check      # both of the above, as the CI does
 npm run demo       # serve the repository, then open /demo/
 ```
 
@@ -34,6 +37,7 @@ No dependencies. Node 18 or later for the scripts.
 tokens/estabeed-tokens.css    the shipped file: custom properties and type classes
 tokens/estabeed-tokens.json   the same values as JSON, with each alias kept as a ref
 scripts/                      build-tokens-json.mjs, check-contrast.mjs
+.github/workflows/check.yml   the CI check, described below
 demo/index.html               the live demo, rendered from the JSON
 docs/artifact-patterns.md     how the tokens come together in a tool
 assets/                       the lotus mark, one tile per theme
@@ -48,6 +52,8 @@ assets/                       the lotus mark, one tile per theme
 **One source.** The CSS is edited and shipped. `scripts/build-tokens-json.mjs` reads it and writes the JSON, resolving every `var()` alias to a value and keeping the alias name in `ref`, so a JSON consumer can follow the same chain.
 
 **Contrast is calculated, not asserted.** `scripts/check-contrast.mjs` applies the WCAG 2.2 formula to the pairs the rules depend on. The demo runs the same calculation in the browser.
+
+**Checked on every change.** A GitHub Action (`.github/workflows/check.yml`) rebuilds the JSON from the CSS and fails if the committed JSON is out of date, then runs the contrast check and fails if any pair falls below the minimum this README promises for it. The ratio table appears in the run summary. A token edit that quietly breaks readability cannot reach `main` unnoticed.
 
 | Pair | Light | Dark |
 |---|---|---|

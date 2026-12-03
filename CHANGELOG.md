@@ -4,6 +4,9 @@ Dates, not version numbers: the system changes when the Brand Master changes, an
 
 ## 3 December 2026
 
+- Added a GitHub Action, `.github/workflows/check.yml`: on every push to `main` and every pull request it rebuilds `tokens/estabeed-tokens.json` from the CSS and fails if the committed JSON differs, then runs the contrast check.
+- `scripts/check-contrast.mjs` now has a minimum for each pair (7:1 for primary text, 4.5:1 for body text, 3:1 where the README allows large text only) and exits with code 1 if a pair falls below it. `text-tertiary` on light has no minimum, because it is for placeholders and disabled states.
+- Added `npm run check`, which runs both steps locally.
 - Added `tokens/estabeed-tokens.json`, generated from the CSS by `scripts/build-tokens-json.mjs`.
 - Added `scripts/check-contrast.mjs`, which prints WCAG contrast ratios for the text and surface pairs.
 - Added the live demo in `demo/`, rendered from the token JSON, with a light and dark switch.
